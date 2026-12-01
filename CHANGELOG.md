@@ -1,5 +1,31 @@
 # Changelog
 
+## v0.2.4
+
+[compare changes](https://github.com/AntelopeJS/interface-payment/compare/v0.2.3...v0.2.4)
+
+### 🩹 Fixes
+
+- **deps:** Bump tooling-configs 0.10.18 and core 1.25 ([#62](https://github.com/AntelopeJS/interface-payment/pull/62))
+
+### 📦 Build
+
+- **ci:** Sync tooling-configs 0.10.12 ([#54](https://github.com/AntelopeJS/interface-payment/pull/54))
+- **deps:** Sync tooling-configs 0.10.14 ([#57](https://github.com/AntelopeJS/interface-payment/pull/57))
+- **deps:** Sync tooling-configs 0.10.15 ([#58](https://github.com/AntelopeJS/interface-payment/pull/58))
+
+### 🏡 Chore
+
+- **deps:** Update non-major dependencies ([#56](https://github.com/AntelopeJS/interface-payment/pull/56))
+- **deps:** Update dependency @antelopejs/core to ~1.24.0 ([#59](https://github.com/AntelopeJS/interface-payment/pull/59))
+- **deps:** Update dependency @antelopejs/tooling-configs to v0.10.16 ([#55](https://github.com/AntelopeJS/interface-payment/pull/55))
+- **deps:** Update dependency @types/node to ^22.20.7 ([#61](https://github.com/AntelopeJS/interface-payment/pull/61))
+- **deps:** Update dependency release-it to v21 ([#63](https://github.com/AntelopeJS/interface-payment/pull/63))
+
+### ❤️ Contributors
+
+- Antony Rizzitelli
+
 ## v0.2.3
 
 [compare changes](https://github.com/AntelopeJS/interface-payment/compare/v0.2.2...v0.2.3)
