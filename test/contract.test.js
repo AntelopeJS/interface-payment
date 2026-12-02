@@ -116,6 +116,7 @@ for (const { name, build, withCode } of ERRORS) {
 
     for (const other of ERRORS) {
       if (other.name === name) continue;
+      assert.ok(Object.hasOwn(payment, other.name));
       assert.equal(
         error instanceof payment[other.name],
         false,
