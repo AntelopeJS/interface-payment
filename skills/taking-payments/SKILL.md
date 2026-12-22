@@ -241,6 +241,29 @@ import "@antelopejs/interface-payment/tests/payment-charges.test";
 
 ### Conformance fixtures
 
+The saving test charges `ANTELOPE_PAYMENT_TEST_METHOD` with `savePaymentMethod`,
+with no payer to act, and expects a save time. A provider that cannot do that
+says so with `declareSaving`, called from its conformance test file:
+
+```ts
+import { declareSaving } from "@antelopejs/interface-payment/tests/support";
+
+declareSaving({
+  // Present nothing: the payer picks the method while approving.
+  method: async () => undefined,
+  // Play the payer on the `requires_action` payment.
+  approve: (payment) => approveAsPayer(payment),
+  // `PaymentMethod.createdAt` is 0.
+  hasNoSaveTime: true,
+});
+```
+
+| Field           | Declare it when                                                                                                                                 |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `method`        | The save cannot present the shared test method. Resolve a fresh single-use token, or `undefined` if the payer picks the method while approving. |
+| `approve`       | The provider saves only while a payer approves. Say `"unavailable"` in a run that has no way to play the payer: the suite then skips that test. |
+| `hasNoSaveTime` | The provider gives no save time. The suite then expects `createdAt` to be `0`.                                                                  |
+
 | Variable                                | Purpose                                                                                                                    |
 | --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
 | `ANTELOPE_PAYMENT_TEST_METHOD`          | A provider test token `CreatePayment` charges successfully. Without it the charge, capture and refund blocks skip by name. |
