@@ -189,13 +189,18 @@ Not necessarily a signature check: providers that do not sign (Mollie,
 Mangopay) send a bare record id and the implementation confirms it by reading
 that record back. Both satisfy the same contract.
 
+A signature authenticates only what the provider signed: the whole body on
+Stripe; on Adyen `pspReference`, `originalReference`, `merchantAccountCode`,
+`merchantReference`, `amount.value`, `amount.currency`, `eventCode` and
+`success`, never `eventDate`, `reason` or `additionalData`; on PayPal a CRC32 of
+the body, which a forger can match.
+
 **If you implement a re-fetch provider, the body is a pointer and nothing else.**
-A signature authenticates the whole body; a re-fetch authenticates one record and
-proves nothing about any other field in the body. Derive the event's `type`, the
-kind of record it is, and every field of `payment`/`refund`/`dispute` from the
-record you read back — never from a type field in the body. Taking
-Mangopay's `EventType` from the body after re-fetching `RessourceId` accepts a
-forged payment state from anyone who can reach the endpoint.
+A re-fetch authenticates one record and proves nothing about any other field in
+the body. Derive the event's `type`, the kind of record it is, and every field of
+`payment`/`refund`/`dispute` from the record you read back — never from a type
+field in the body. Taking Mangopay's `EventType` from the body after re-fetching
+`RessourceId` accepts a forged payment state from anyone who can reach the endpoint.
 
 Body must be **raw bytes**, not re-serialised JSON.
 
