@@ -199,6 +199,38 @@ export async function settle(
   return payment;
 }
 
+/**
+ * How a provider saves a payment method, where it differs from the default:
+ * {@link TEST_METHOD} is charged with no payer to act, and the saved method
+ * says when it was saved.
+ */
+export interface SavingDeclaration {
+  /**
+   * The token the saving payment presents, asked for once per save. Resolve
+   * `undefined` to present none, for a provider whose payer picks the method
+   * while approving. Defaults to {@link TEST_METHOD}.
+   */
+  method?: () => Promise<string | undefined>;
+  /**
+   * Plays the payer on a saving payment answered `requires_action`. Say
+   * `"unavailable"` when the provider needs a payer and this run has none: the
+   * suite then skips the saving test. Left out, the save must need no payer.
+   */
+  approve?: ((payment: Payment) => Promise<void>) | "unavailable";
+  /** The provider gives no save time: `PaymentMethod.createdAt` is `0`. */
+  hasNoSaveTime?: boolean;
+}
+
+export let saving: SavingDeclaration = {};
+
+/**
+ * Tells the suite how the provider saves a payment method. Call it from the
+ * provider's conformance test file.
+ */
+export function declareSaving(declaration: SavingDeclaration): void {
+  saving = declaration;
+}
+
 const customers: string[] = [];
 
 after(async () => {
