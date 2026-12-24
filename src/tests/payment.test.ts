@@ -130,7 +130,7 @@ describe("customers and saved payment methods", function () {
   });
 
   it("forgets a deleted customer", async () => {
-    const customer = track(await CreateCustomer({}, key()));
+    const customer = await newCustomer();
     await DeleteCustomer(customer.id, key());
 
     await assert.rejects(() => GetCustomer(customer.id), CustomerNotFoundError);

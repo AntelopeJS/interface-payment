@@ -26,6 +26,13 @@
   ],
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
+  "typesVersions": {
+    "*": {
+      "tests/*": [
+        "./dist/tests/*.d.ts"
+      ]
+    }
+  },
   "imports": {
     "#built": {
       "types": "./src/index.ts",

@@ -189,13 +189,18 @@ Not necessarily a signature check: providers that do not sign (Mollie,
 Mangopay) send a bare record id and the implementation confirms it by reading
 that record back. Both satisfy the same contract.
 
+A signature authenticates only what the provider signed: the whole body on
+Stripe; on Adyen `pspReference`, `originalReference`, `merchantAccountCode`,
+`merchantReference`, `amount.value`, `amount.currency`, `eventCode` and
+`success`, never `eventDate`, `reason` or `additionalData`; on PayPal a CRC32 of
+the body, which a forger can match.
+
 **If you implement a re-fetch provider, the body is a pointer and nothing else.**
-A signature authenticates the whole body; a re-fetch authenticates one record and
-proves nothing about any other field in the body. Derive the event's `type`, the
-kind of record it is, and every field of `payment`/`refund`/`dispute` from the
-record you read back — never from a type field in the body. Taking
-Mangopay's `EventType` from the body after re-fetching `RessourceId` accepts a
-forged payment state from anyone who can reach the endpoint.
+A re-fetch authenticates one record and proves nothing about any other field in
+the body. Derive the event's `type`, the kind of record it is, and every field of
+`payment`/`refund`/`dispute` from the record you read back — never from a type
+field in the body. Taking Mangopay's `EventType` from the body after re-fetching
+`RessourceId` accepts a forged payment state from anyone who can reach the endpoint.
 
 Body must be **raw bytes**, not re-serialised JSON.
 
@@ -240,6 +245,29 @@ import "@antelopejs/interface-payment/tests/payment-charges.test";
 ```
 
 ### Conformance fixtures
+
+The saving test charges `ANTELOPE_PAYMENT_TEST_METHOD` with `savePaymentMethod`,
+with no payer to act, and expects a save time. A provider that cannot do that
+says so with `declareSaving`, called from its conformance test file:
+
+```ts
+import { declareSaving } from "@antelopejs/interface-payment/tests/support";
+
+declareSaving({
+  // Present nothing: the payer picks the method while approving.
+  method: async () => undefined,
+  // Play the payer on the `requires_action` payment.
+  approve: (payment) => approveAsPayer(payment),
+  // `PaymentMethod.createdAt` is 0.
+  hasNoSaveTime: true,
+});
+```
+
+| Field           | Declare it when                                                                                                                                 |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `method`        | The save cannot present the shared test method. Resolve a fresh single-use token, or `undefined` if the payer picks the method while approving. |
+| `approve`       | The provider saves only while a payer approves. Say `"unavailable"` in a run that has no way to play the payer: the suite then skips that test. |
+| `hasNoSaveTime` | The provider gives no save time. The suite then expects `createdAt` to be `0`.                                                                  |
 
 | Variable                                | Purpose                                                                                                                    |
 | --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |

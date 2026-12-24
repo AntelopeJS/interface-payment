@@ -32,6 +32,7 @@ import {
   key,
   newCustomer,
   reference,
+  saving,
   settle,
   settleRefundedTotal,
 } from "./support";
@@ -98,29 +99,43 @@ describe(`direct payments (${CHARGEABLE})`, function () {
     assert.equal((await GetPayment(payment.id)).reference, ownReference);
   });
 
-  it("saves a method against a customer and lists it back", async () => {
+  it("saves a method against a customer and lists it back", async function () {
     const customer = await newCustomer();
+    const other = await newCustomer();
 
     const payment = await CreatePayment(
       {
         amount: amount(CHARGE_VALUE),
         reference: reference(),
-        paymentMethod: TEST_METHOD,
+        paymentMethod: saving.method ? await saving.method() : TEST_METHOD,
         customer: customer.id,
         savePaymentMethod: true,
         returnUrl: SUCCESS_URL,
       },
       key(),
     );
+    if (payment.status === "requires_action" && saving.approve) {
+      if (saving.approve === "unavailable") this.skip();
+      await saving.approve(payment);
+    }
     await settle(payment.id, "succeeded");
 
     const methods = await ListPaymentMethods(customer.id);
-    assert.ok(methods.length > 0, "the charged method must be saved");
+    assert.equal(methods.length, 1, "the charged method must be saved");
+    assert.deepEqual(
+      await ListPaymentMethods(other.id),
+      [],
+      "a saved method must not be listed under another customer",
+    );
 
     const [method] = methods;
     assert.equal(method.customer, customer.id);
     assert.ok(PAYMENT_METHOD_TYPES.includes(method.type));
-    assertEpochMillis(method.createdAt, "payment method createdAt");
+    if (saving.hasNoSaveTime) {
+      assert.equal(method.createdAt, 0, "no save time is reported as 0");
+    } else {
+      assertEpochMillis(method.createdAt, "payment method createdAt");
+    }
     if (method.type === "card") {
       assert.ok(method.card, "a card method must carry card details");
       assert.equal(method.card.last4.length, 4);
@@ -139,6 +154,11 @@ describe(`direct payments (${CHARGEABLE})`, function () {
       key(),
     );
     await settle(renewal.id, "succeeded");
+    const kept = await ListPaymentMethods(customer.id);
+    assert.ok(
+      kept.some((entry: PaymentMethod) => entry.id === method.id),
+      "a charged method must stay saved",
+    );
 
     await DetachPaymentMethod(method.id, key());
     const remaining = await ListPaymentMethods(customer.id);
