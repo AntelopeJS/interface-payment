@@ -154,6 +154,7 @@ Subscriptions are deliberately not modelled. Run your own cycle:
 
 ```ts
 const [method] = await ListPaymentMethods(customerId);
+if (!method) return; // nothing saved: ask the payer to pay on-session
 await CreatePayment(
   {
     amount,
