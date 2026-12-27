@@ -34,8 +34,8 @@ export const PAYMENT_STATUSES = Object.freeze([
  * | `requires_action` | The payer must be sent to {@link Payment.redirectUrl} (3DS/SCA, bank redirect, wallet approval). |
  * | `authorized` | Funds are held. {@link CapturePayment} or {@link CancelPayment} must follow. |
  * | `succeeded` | Captured. Terminal. |
- * | `failed` | Declined, errored or expired without payment. Terminal. |
- * | `canceled` | Voided before capture, by the merchant or by the payer abandoning. Terminal. |
+ * | `failed` | Declined or errored. Terminal. |
+ * | `canceled` | Voided before capture by the merchant, abandoned by the payer, or expired unpaid. Terminal. |
  */
 export type PaymentStatus = (typeof PAYMENT_STATUSES)[number];
 
@@ -426,7 +426,7 @@ export interface PaymentMethod {
   customer: string;
   /** Present when `type` is `card`. */
   card?: CardDetails;
-  /** Unix epoch milliseconds. */
+  /** Unix epoch milliseconds, or 0 when the provider records no save time. */
   createdAt: number;
 }
 
