@@ -251,7 +251,8 @@ export const DeleteCustomer =
  *
  * @param customer - Opaque customer identifier
  * @param provider - Optional provider identifier for multi-account setups
- * @returns The saved methods, newest first. Empty when none are saved.
+ * @returns The saved methods, newest first where the provider records save
+ *   times (see {@link PaymentMethod.createdAt}). Empty when none are saved.
  * @throws CustomerNotFoundError if no customer has that identifier
  */
 export const ListPaymentMethods =

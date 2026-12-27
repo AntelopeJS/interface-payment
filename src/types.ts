@@ -426,7 +426,7 @@ export interface PaymentMethod {
   customer: string;
   /** Present when `type` is `card`. */
   card?: CardDetails;
-  /** Unix epoch milliseconds. */
+  /** Unix epoch milliseconds, or 0 when the provider records no save time. */
   createdAt: number;
 }
 
