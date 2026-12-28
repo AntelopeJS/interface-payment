@@ -1,5 +1,47 @@
 # Changelog
 
+## v0.3.0
+
+[compare changes](https://github.com/AntelopeJS/interface-payment/compare/v0.2.4...v0.3.0)
+
+### 🚀 Enhancements
+
+- **conformance:** SQL and cloud providers ([#82](https://github.com/AntelopeJS/interface-payment/pull/82))
+
+### 🩹 Fixes
+
+- **lint:** Satisfy antelopejs(no-inherited-key-lookup) ([#65](https://github.com/AntelopeJS/interface-payment/pull/65))
+
+### 📖 Documentation
+
+- Correct seven false claims in the payment docs and contract ([#86](https://github.com/AntelopeJS/interface-payment/pull/86))
+
+### 🏡 Chore
+
+- **deps:** Update dependency @antelopejs/tooling-configs to v0.10.19 ([#60](https://github.com/AntelopeJS/interface-payment/pull/60))
+- **deps:** Update dependency @antelopejs/core to v1.25.2 ([#64](https://github.com/AntelopeJS/interface-payment/pull/64))
+- **deps:** Update dependency @antelopejs/core to v1.25.3 ([#67](https://github.com/AntelopeJS/interface-payment/pull/67))
+- **deps:** Update antelopejs tooling configs ([#66](https://github.com/AntelopeJS/interface-payment/pull/66))
+- **deps:** Update dependency @antelopejs/core to v1.25.4 ([#68](https://github.com/AntelopeJS/interface-payment/pull/68))
+- **deps:** Update dependency @antelopejs/core to v1.25.5 ([#70](https://github.com/AntelopeJS/interface-payment/pull/70))
+- **deps:** Update dependency @antelopejs/tooling-configs to ~0.11.0 ([#69](https://github.com/AntelopeJS/interface-payment/pull/69))
+- **deps:** Update dependency @antelopejs/core to ~1.26.0 ([#72](https://github.com/AntelopeJS/interface-payment/pull/72))
+- **deps:** Update dependency @antelopejs/tooling-configs to v0.11.7 ([#71](https://github.com/AntelopeJS/interface-payment/pull/71))
+- **deps:** Update dependency @antelopejs/tooling-configs to v0.11.8 ([#73](https://github.com/AntelopeJS/interface-payment/pull/73))
+- **deps:** Update antelopejs packages ([#74](https://github.com/AntelopeJS/interface-payment/pull/74))
+- **deps:** Update dependency @types/node to ^22.20.8 ([#75](https://github.com/AntelopeJS/interface-payment/pull/75))
+- **deps:** Update pnpm to v10.34.10 ([#76](https://github.com/AntelopeJS/interface-payment/pull/76))
+- **deps:** Update dependency @antelopejs/tooling-configs to v0.11.12 ([#77](https://github.com/AntelopeJS/interface-payment/pull/77))
+- **deps:** Update antelopejs packages ([#81](https://github.com/AntelopeJS/interface-payment/pull/81))
+- **deps:** Update antelopejs packages ([#83](https://github.com/AntelopeJS/interface-payment/pull/83))
+- **deps:** Update antelopejs packages ([#84](https://github.com/AntelopeJS/interface-payment/pull/84))
+- **deps:** Update dependency @antelopejs/core to v1.27.1 ([#85](https://github.com/AntelopeJS/interface-payment/pull/85))
+- **deps:** Update non-major dependencies ([#87](https://github.com/AntelopeJS/interface-payment/pull/87))
+
+### ❤️ Contributors
+
+- Antony Rizzitelli
+
 ## v0.2.4
 
 [compare changes](https://github.com/AntelopeJS/interface-payment/compare/v0.2.3...v0.2.4)
